@@ -1,0 +1,171 @@
+/* Fuente estilo Mercado Libre */
+@import url('https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;600&display=swap');
+
+/* Reinicio de márgenes y padding para ocupar todo el ancho */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* NAVBAR OSCURA */
+.navbar {
+  background: #000000;            /* fondo negro */
+  color: #ffffff;                 /* texto blanco */
+  height: 80px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  font-family: 'Proxima Nova', Helvetica, Arial, sans-serif;
+  position: relative;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+/* Contenedor principal CENTRADO */
+.container {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+/* Bloques principales en desktop: logo + menú como grupo */
+.nav-left-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-width: auto;
+}
+
+/* Logo - texto blanco */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 26px;
+  color: #ffffff;                 /* blanco */
+  text-decoration: none;
+}
+
+.nav-logo-img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+/* Menú escritorio - texto blanco */
+.nav-left {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-left li a {
+  color: #ffffff;                 /* blanco */
+  text-decoration: none;
+  padding: 10px 4px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+}
+
+/* subrayado animado amarillo */
+.nav-left li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: #ffd700;
+  transition: width 0.2s ease;
+}
+
+.nav-left li a:hover::after {
+  width: 100%;
+}
+
+/* Hamburguesa móvil - líneas blancas */
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  width: 30px;
+  height: 3px;
+  background: #ffffff;            /* blanco */
+  border-radius: 2px;
+}
+
+/* Menú móvil - fondo negro, texto blanco */
+.nav-responsive {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  background: #000000;            /* negro */
+  padding: 10px 16px 14px;
+  z-index: 99;
+  border-top: 1px solid #ffd700;
+  box-sizing: border-box;
+}
+
+.nav-responsive.activo {
+  display: flex;
+}
+
+.nav-responsive li {
+  list-style: none;
+}
+
+.nav-responsive li a {
+  padding: 10px 0;
+  display: block;
+  color: #ffffff;                 /* blanco */
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* blanco tenue */
+}
+
+.nav-responsive li:last-child a {
+  border-bottom: none;
+}
+
+.nav-responsive li a:hover {
+  background: #ffd700;            /* amarillo hover */
+  color: #000000;                 /* negro en hover */
+  padding-left: 8px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-left-wrapper {
+    display: none;
+  }
+
+  .hamburguesa {
+    display: flex;
+  }
+
+  .container {
+    justify-content: space-between;
+    gap: 0;
+  }
+}

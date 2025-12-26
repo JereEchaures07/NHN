@@ -1,0 +1,69 @@
+    <nav class="navbar">
+        <div class="container">
+
+            <!-- Logo + menú escritorio -->
+            <div class="nav-left-wrapper">
+                <!-- Logo -->
+                <a class="nav-logo" routerLink="/home">
+                    <img src="Captura de pantalla 2025-12-21 165938.png" alt="Logo" class="nav-logo-img" />
+                </a>
+
+                <!-- Menú escritorio -->
+                <ul class="nav-left">
+                    <li><a routerLink="/sobre nosotros">Sobre nosotros</a></li>
+                    <li><a routerLink="/servicios">Servicios</a></li>
+                    <li><a routerLink="/clientes">Clientes</a></li>
+
+                    <li><a routerLink="/contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Buscador 
+            <div class="nav-search">
+                <input type="text" placeholder="Buscar..." [(ngModel)]="busqueda" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <path
+                        d="M505 442.7L405.3 343c28.4-34.9 45.7-79.4 45.7-128C451 96.5 354.5 0 231 0S11 96.5 11 215.3 107.5 430.7 231 430.7c48.6 0 93.1-17.3 128-45.7l99.7 99.7c4.7 4.7 12.3 4.7 17 0l29.3-29.3c4.7-4.7 4.7-12.3 0-17zM231 375.7c-88.2 0-160-71.8-160-160S142.8 55.7 231 55.7 391 127.5 391 215.7 319.2 375.7 231 375.7z" />
+                </svg>
+            </div> -->
+
+            <!-- Iniciar sesión / Registrarse 
+            <div class="nav-right-wrapper">
+                <ul class="nav-login">
+                    <li><a routerLink="/login">Iniciar Sesión</a></li>
+                    <li><a routerLink="/registro">Registrarse</a></li>
+                </ul>
+            </div> -->
+
+            <!-- Hamburguesa móvil -->
+            <div class="hamburguesa" (click)="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <ul class="nav-responsive" [class.activo]="menuAbierto">
+            <li><a routerLink="/home" (click)="toggleMenu()">Home</a></li>
+            <li><a routerLink="/sobre noosotros" (click)="toggleMenu()">Sobre nosotros</a></li>
+
+
+            <li (click)="toggleDropdown('nosotros')">
+                <a>Nosotros <i class="fa fa-caret-down"></i></a>
+                <ul class="dropdown-menu" *ngIf="dropdownActivo === 'nosotros'">
+                    <li>
+                        <a routerLink="/sobre-nosotros" (click)="toggleMenu(); toggleDropdown('nosotros')">
+                            Quiénes Somos
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li><a routerLink="/servicios" (click)="toggleMenu()">Servicios</a></li>
+            <li><a routerLink="/clientes" (click)="toggleMenu()">Clientes</a></li>
+            <li><a routerLink="/contacto" (click)="toggleMenu()">Contacto</a></li>
+            <li><a routerLink="/login" (click)="toggleMenu()">Iniciar Sesión</a></li>
+            <li><a routerLink="/registro" (click)="toggleMenu()">Registrarse</a></li>
+        </ul>
+    </nav>

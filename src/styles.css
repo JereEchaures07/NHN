@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Cualquier elemento que use 100vw puede generar el hueco, así que lo limitamos */
+* {
+  box-sizing: border-box;
+}
+
+/* Normalizar secciones principales para no pasar de ancho */
+main, section, nav, footer, header {
+  max-width: 100%;
+  overflow-x: hidden;
+}

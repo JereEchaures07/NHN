@@ -1,0 +1,124 @@
+/* SECCIÓN CLIENTES – Estilo similar a navbar (fondo blanco) */
+
+.clientes {
+    background: #ffffff;
+    color: #000000;
+    padding: 60px 20px 70px;
+    font-family: 'Proxima Nova', Helvetica, Arial, sans-serif;
+}
+
+.clientes-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+
+.clientes-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.clientes-header h2 {
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    position: relative;
+    display: inline-block;
+}
+
+/* línea amarilla bajo el título */
+.clientes-header h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 70%;
+    background: #ffd700;
+    margin: 8px auto 0;
+}
+
+.clientes-header p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 15px;
+    color: #444444;
+    line-height: 1.6;
+}
+
+/* Grid logos */
+
+.clientes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 30px;
+    margin-top: 20px;
+}
+
+.cliente-card {
+    background: #f9f9f9;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 20px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    /* misma altura para todas las tarjetas */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.cliente-card img {
+    width: 140px;
+    /* tamaño fijo para armonía */
+    height: 80px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Hover con acento amarillo */
+
+.cliente-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    border-color: #ffd700;
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.35);
+}
+
+/* Destacar tu marca propia (si luego agregás tu logo NHN) */
+
+.marca-propia {
+    background: #000000;
+    border-color: #ffd700;
+}
+
+.marca-propia img {
+    max-height: 60px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .clientes {
+        padding: 40px 16px 50px;
+    }
+
+    .clientes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .clientes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cliente-card {
+        padding: 14px 16px;
+    }
+}

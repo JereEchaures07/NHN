@@ -1,0 +1,111 @@
+/* Layout general para que el footer quede abajo */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Contenedor del contenido principal (todo menos el footer) */
+.main-content {
+  flex: 1;
+}
+
+/* FOOTER OSCURO */
+.footer {
+  background: #000000;            /* negro igual que navbar oscura */
+  color: #ffffff;                 /* texto blanco */
+  width: 100%;
+  padding: 30px 20px;
+  font-family: 'Proxima Nova', Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  box-sizing: border-box;
+  border-top: 1px solid #ffd700;  /* línea amarilla arriba */
+}
+
+.footer-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  font-weight: 700;
+  font-size: 22px;
+  text-decoration: none;
+  color: #ffffff;                 /* logo blanco */
+}
+
+/* ICONOS REDES SOCIALES CON FONT AWESOME */
+.footer-socials {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+}
+
+/* círculos amarillos en fondo negro */
+.footer-socials li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffd700;            /* amarillo */
+  color: #000000;                 /* icono negro */
+  text-decoration: none;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3); /* sombra blanca suave */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* tamaño y aspecto del icono Font Awesome */
+.footer-socials li a i {
+  font-size: 22px;
+}
+
+.footer-socials li a:hover {
+  background: #ffffff;            /* hover: círculo blanco */
+  color: #000000;                 /* icono negro */
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.8); /* brillo amarillo */
+}
+
+.footer-contact {
+  text-align: center;
+  line-height: 1.6;
+}
+
+.footer-contact p {
+  margin: 5px 0;
+  font-weight: 500;
+  color: #ffffff;                 /* texto contacto blanco */
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+}
